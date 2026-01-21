@@ -1,6 +1,12 @@
 const express = require('express');
 const app = express();
 
+// 解析 JSON 请求体
+app.use(express.json());
+
+// 解析 URL-encoded 请求体
+app.use(express.urlencoded({ extended: true }));
+
 // 中间件：打印所有请求日志
 app.use((req, res, next) => {
   console.log('\n=== 收到请求 ===');
@@ -8,18 +14,12 @@ app.use((req, res, next) => {
   console.log('方法:', req.method);
   console.log('路径:', req.url);
   console.log('请求头:', JSON.stringify(req.headers, null, 2));
-  if (Object.keys(req.body).length > 0) {
+  if (req.body && Object.keys(req.body).length > 0) {
     console.log('请求体:', req.body);
   }
   console.log('=====================\n');
   next();
 });
-
-// 解析 JSON 请求体
-app.use(express.json());
-
-// 解析 URL-encoded 请求体
-app.use(express.urlencoded({ extended: true }));
 
 // POST 接口
 app.post('/api/data', (req, res) => {
