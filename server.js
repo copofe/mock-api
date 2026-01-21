@@ -1,6 +1,20 @@
 const express = require('express');
 const app = express();
 
+// 中间件：打印所有请求日志
+app.use((req, res, next) => {
+  console.log('\n=== 收到请求 ===');
+  console.log('时间:', new Date().toLocaleString('zh-CN'));
+  console.log('方法:', req.method);
+  console.log('路径:', req.url);
+  console.log('请求头:', JSON.stringify(req.headers, null, 2));
+  if (Object.keys(req.body).length > 0) {
+    console.log('请求体:', req.body);
+  }
+  console.log('=====================\n');
+  next();
+});
+
 // 解析 JSON 请求体
 app.use(express.json());
 
@@ -9,11 +23,6 @@ app.use(express.urlencoded({ extended: true }));
 
 // POST 接口
 app.post('/api/data', (req, res) => {
-  console.log('\n=== 收到 POST 请求 ===');
-  console.log('时间:', new Date().toLocaleString('zh-CN'));
-  console.log('请求体:', req.body);
-  console.log('=====================\n');
-
   res.json({
     success: true,
     message: '数据接收成功',
